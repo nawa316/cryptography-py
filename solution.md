@@ -4,7 +4,7 @@
 This repository contains three cryptography challenges. All flags have been successfully extracted.
 
 ## Pattern Analysis
-All flags follow the pattern `cry{...}` (cryptography flag format), except for one which contains a plaintext message.
+Two flags follow the pattern `cry{...}` (cryptography flag format), while one contains a plaintext message.
 
 ## Challenge Solutions
 
@@ -16,7 +16,10 @@ All flags follow the pattern `cry{...}` (cryptography flag format), except for o
 **Explanation**: 
 - Uses XOR operations with multiple keys (KEY1, KEY2, KEY3)
 - Given: k1 (KEY1), k21 (KEY2 ^ KEY1), k23 (KEY2 ^ KEY3), f123 (FLAG ^ KEY1 ^ KEY3 ^ KEY2)
-- Solution recovers keys by XOR operations and then extracts the flag
+- Solution recovers keys using XOR properties:
+  - KEY2 = k21 ^ KEY1
+  - KEY3 = k23 ^ KEY2
+  - FLAG = f123 ^ KEY1 ^ KEY2 ^ KEY3
 
 ### 2. XOR-XOR Challenge (xorxor.py)
 **File**: `xorxor.py`  
@@ -35,10 +38,10 @@ All flags follow the pattern `cry{...}` (cryptography flag format), except for o
 **Flag**: `cry{aarrghh}`
 
 **Explanation**:
-- Combines Diffie-Hellman key exchange with RSA encryption (e=3)
+- Combines a non-standard Diffie-Hellman variant (using XOR instead of modular exponentiation) with RSA encryption (e=3)
 - Exploits weak RSA with small exponent (e=3) - allows cube root attack
 - Steps:
-  1. Calculate shared_int from Diffie-Hellman parameters (A ^ (g ^ B))
+  1. Calculate shared_int using XOR operations: A ^ (g ^ B) (note: uses XOR, not modular exponentiation)
   2. Take cube root of ciphertext c (since e=3)
   3. XOR result with shared_int
   4. Convert to bytes to get flag
